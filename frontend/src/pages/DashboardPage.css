@@ -1,0 +1,217 @@
+/* Styles pour la page Dashboard */
+
+.dashboard-page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Écran de chargement du dashboard */
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-tertiary);
+  gap: var(--spacing-lg);
+}
+
+.dashboard-loading p {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Indicateur de connexion */
+.connection-indicator {
+  position: fixed;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: var(--z-modal);
+  pointer-events: none;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  background: var(--bg-floating);
+  color: var(--text-normal);
+  animation: slideInDown 0.3s ease-out;
+}
+
+.connection-status.offline {
+  background: var(--accent-warning);
+  color: white;
+  border-color: var(--accent-warning);
+}
+
+.connection-status.online {
+  background: var(--accent-positive);
+  color: white;
+  border-color: var(--accent-positive);
+}
+
+.connection-status svg {
+  flex-shrink: 0;
+  animation: spin 1s linear infinite;
+}
+
+.connection-status.online svg {
+  animation: none;
+}
+
+/* Animations */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* États d'erreur */
+.dashboard-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-tertiary);
+  gap: var(--spacing-lg);
+  text-align: center;
+  padding: var(--spacing-2xl);
+}
+
+.dashboard-error h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: var(--spacing-md);
+}
+
+.dashboard-error p {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.dashboard-error button {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dashboard-error button:hover {
+  background: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .connection-indicator {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+  }
+  
+  .connection-status {
+    font-size: 13px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .dashboard-loading p,
+  .dashboard-error p {
+    font-size: 15px;
+  }
+  
+  .dashboard-error h1 {
+    font-size: 22px;
+  }
+  
+  .dashboard-error {
+    padding: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .connection-indicator {
+    top: var(--spacing-xs);
+    right: var(--spacing-xs);
+    left: var(--spacing-xs);
+    display: flex;
+    justify-content: center;
+  }
+  
+  .connection-status {
+    flex: 1;
+    justify-content: center;
+    max-width: 300px;
+  }
+}
+
+/* Mode d'accessibilité élevée */
+@media (prefers-reduced-motion: reduce) {
+  .connection-status svg {
+    animation: none;
+  }
+  
+  .dashboard-loading p {
+    animation: none;
+  }
+  
+  .connection-indicator {
+    animation: none;
+  }
+}
+
+/* Préférences de contraste élevé */
+@media (prefers-contrast: high) {
+  .connection-status {
+    border-width: 2px;
+  }
+  
+  .connection-status.offline {
+    background: #ff8c00;
+    border-color: #ff8c00;
+  }
+  
+  .connection-status.online {
+    background: #008000;
+    border-color: #008000;
+  }
+}

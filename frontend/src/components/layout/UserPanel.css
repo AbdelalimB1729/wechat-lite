@@ -1,0 +1,405 @@
+/* Styles pour le panel utilisateur */
+
+.user-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  min-height: 72px;
+  position: relative;
+}
+
+/* Informations utilisateur */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Container de l'avatar avec statut */
+.user-avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent-primary), #7c3aed);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Indicateur de statut sur l'avatar */
+.status-indicator {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.status-indicator:hover {
+  transform: scale(1.1);
+}
+
+.status-indicator.online {
+  background-color: var(--accent-positive);
+}
+
+.status-indicator.idle {
+  background-color: var(--accent-warning);
+}
+
+.status-indicator.dnd {
+  background-color: var(--accent-danger);
+}
+
+.status-indicator.offline {
+  background-color: var(--text-faint);
+}
+
+/* Détails de l'utilisateur */
+.user-details {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: var(--spacing-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-status {
+  font-size: 12px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 500;
+}
+
+.connection-status.online {
+  color: var(--accent-positive);
+}
+
+.connection-status.offline {
+  color: var(--accent-danger);
+}
+
+.connection-status .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Actions utilisateur */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  position: relative;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.action-button:hover {
+  background-color: var(--bg-modifier-hover);
+  color: var(--text-normal);
+}
+
+.action-button:active {
+  transform: scale(0.95);
+}
+
+/* Menu de statut */
+.status-menu {
+  position: absolute;
+  bottom: calc(100% + var(--spacing-sm));
+  left: 0;
+  min-width: 180px;
+  background-color: var(--bg-floating);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideInUp 0.2s ease-out;
+}
+
+.status-menu-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--border-faint);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  background: none;
+  color: var(--text-normal);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.status-option:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.status-option.active {
+  background-color: var(--accent-primary);
+  color: white;
+}
+
+.status-option .status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-label {
+  font-weight: 500;
+}
+
+/* Menu utilisateur */
+.user-menu {
+  position: absolute;
+  bottom: calc(100% + var(--spacing-sm));
+  right: 0;
+  min-width: 200px;
+  background-color: var(--bg-floating);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideInUp 0.2s ease-out;
+}
+
+.menu-section {
+  padding: var(--spacing-sm) 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  background: none;
+  color: var(--text-normal);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.menu-item:hover {
+  background-color: var(--bg-modifier-hover);
+}
+
+.menu-item.danger {
+  color: var(--accent-danger);
+}
+
+.menu-item.danger:hover {
+  background-color: var(--accent-danger);
+  color: white;
+}
+
+.menu-separator {
+  height: 1px;
+  background-color: var(--border-faint);
+  margin: 0;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-panel {
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-height: 64px;
+  }
+  
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .avatar-fallback {
+    font-size: 14px;
+  }
+  
+  .status-indicator {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+  }
+  
+  .username {
+    font-size: 13px;
+  }
+  
+  .user-status {
+    font-size: 11px;
+  }
+  
+  .action-button {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .status-menu,
+  .user-menu {
+    min-width: 160px;
+  }
+  
+  .menu-item,
+  .status-option {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 13px;
+  }
+}
+
+/* Focus visible pour l'accessibilité */
+.action-button:focus-visible,
+.status-indicator:focus-visible,
+.menu-item:focus-visible,
+.status-option:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Mode haute contraste */
+@media (prefers-contrast: high) {
+  .user-panel {
+    border-top: 2px solid var(--border-strong);
+  }
+  
+  .status-menu,
+  .user-menu {
+    border-width: 2px;
+  }
+  
+  .status-indicator {
+    border-width: 2px;
+  }
+}
+
+/* Réduction des animations si préférée */
+@media (prefers-reduced-motion: reduce) {
+  .status-menu,
+  .user-menu {
+    animation: none;
+  }
+  
+  .action-button,
+  .status-indicator {
+    transition: none;
+  }
+  
+  .action-button:active {
+    transform: none;
+  }
+  
+  .status-indicator:hover {
+    transform: none;
+  }
+}
+
+/* États de chargement */
+.user-panel.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.user-panel.loading .user-avatar {
+  background: linear-gradient(90deg, var(--bg-modifier), var(--bg-modifier-hover), var(--bg-modifier));
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Personnalisation pour différents thèmes */
+[data-theme="light"] .user-panel {
+  box-shadow: 0 -1px 0 var(--border-faint);
+}
+
+/* Animation d'entrée */
+.user-panel {
+  animation: slideInUp 0.4s ease-out;
+}

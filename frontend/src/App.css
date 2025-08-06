@@ -1,0 +1,78 @@
+/* Styles pour le composant App principal - WeChat */
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-normal);
+  overflow: hidden;
+}
+
+/* Écran de chargement initial */
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-tertiary);
+  gap: var(--spacing-lg);
+}
+
+.loading-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Animation pour le texte de chargement */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Styles responsives */
+@media (max-width: 768px) {
+  .app {
+    font-size: 14px;
+  }
+  
+  .loading-text {
+    font-size: 16px;
+    padding: 0 var(--spacing-md);
+  }
+}
+
+/* Styles pour les toasts personnalisés */
+.toast-custom {
+  background: var(--bg-floating) !important;
+  color: var(--text-normal) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.toast-success {
+  border-left: 4px solid var(--accent-positive) !important;
+}
+
+.toast-error {
+  border-left: 4px solid var(--accent-danger) !important;
+}
+
+.toast-warning {
+  border-left: 4px solid var(--accent-warning) !important;
+}
+
+.toast-info {
+  border-left: 4px solid var(--accent-primary) !important;
+}

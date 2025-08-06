@@ -1,0 +1,338 @@
+/* Styles pour la liste des serveurs (barre latérale gauche) */
+
+.server-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  background-color: var(--bg-tertiary);
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  gap: var(--spacing-sm);
+}
+
+/* Container pour chaque serveur avec tooltip */
+.server-item-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Item de serveur */
+.server-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  color: var(--text-normal);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.server-item::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0;
+  background-color: var(--text-normal);
+  border-radius: 0 2px 2px 0;
+  transition: height var(--transition-fast);
+}
+
+/* États de hover et actif */
+.server-item:hover {
+  border-radius: var(--radius-md);
+  background-color: var(--accent-primary);
+  color: white;
+}
+
+.server-item:hover::before {
+  height: 20px;
+}
+
+.server-item.active {
+  border-radius: var(--radius-md);
+  background-color: var(--accent-primary);
+  color: white;
+}
+
+.server-item.active::before {
+  height: 36px;
+}
+
+/* Serveur d'accueil spécial */
+.server-item.home-server {
+  background: linear-gradient(135deg, var(--accent-primary), #7c3aed);
+  color: white;
+}
+
+.server-item.home-server:hover {
+  background: linear-gradient(135deg, var(--accent-primary-hover), #6d28d9);
+}
+
+/* Boutons d'action */
+.server-item.add-server {
+  background-color: var(--bg-secondary);
+  color: var(--accent-positive);
+  border: 2px dashed var(--border-light);
+}
+
+.server-item.add-server:hover {
+  background-color: var(--accent-positive);
+  color: white;
+  border-color: var(--accent-positive);
+}
+
+.server-item.explore-server {
+  background-color: var(--bg-secondary);
+  color: var(--accent-warning);
+}
+
+.server-item.explore-server:hover {
+  background-color: var(--accent-warning);
+  color: white;
+}
+
+/* Icône du serveur */
+.server-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Séparateur */
+.server-separator {
+  width: 32px;
+  height: 2px;
+  background-color: var(--border-light);
+  border-radius: 1px;
+  margin: var(--spacing-sm) 0;
+}
+
+/* Message aucun serveur */
+.no-servers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md) var(--spacing-sm);
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.no-servers-icon {
+  opacity: 0.5;
+}
+
+.no-servers-text {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Tooltips */
+.server-tooltip {
+  position: absolute;
+  left: calc(100% + var(--spacing-md));
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--bg-floating);
+  color: var(--text-normal);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+  z-index: 1000;
+}
+
+.server-tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: var(--border-light);
+}
+
+.server-tooltip::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 4px solid transparent;
+  border-right-color: var(--bg-floating);
+  margin-left: 1px;
+}
+
+.server-item-container:hover .server-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(4px);
+}
+
+/* Scrollbar personnalisée */
+.server-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.server-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.server-list::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+.server-list::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .server-list {
+    padding: var(--spacing-sm) 0;
+    gap: var(--spacing-xs);
+  }
+  
+  .server-item {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .server-separator {
+    width: 28px;
+  }
+  
+  .no-servers {
+    padding: var(--spacing-sm);
+  }
+  
+  .no-servers-text {
+    font-size: 9px;
+  }
+  
+  /* Masquer les tooltips sur mobile */
+  .server-tooltip {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .server-item {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .server-separator {
+    width: 24px;
+  }
+}
+
+/* Focus visible pour l'accessibilité */
+.server-item:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Animations */
+.server-item {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.server-item:nth-child(1) { animation-delay: 0.1s; }
+.server-item:nth-child(2) { animation-delay: 0.2s; }
+.server-item:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Réduction des animations si préférée */
+@media (prefers-reduced-motion: reduce) {
+  .server-item {
+    animation: none;
+  }
+  
+  .server-item,
+  .server-tooltip {
+    transition: none;
+  }
+  
+  .server-item::before {
+    transition: none;
+  }
+}
+
+/* Mode haute contraste */
+@media (prefers-contrast: high) {
+  .server-item {
+    border: 1px solid var(--border-strong);
+  }
+  
+  .server-item.add-server {
+    border-width: 2px;
+  }
+  
+  .server-tooltip {
+    border-width: 2px;
+  }
+}
+
+/* États de chargement */
+.server-list.loading .server-item {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Indicateur de notifications (pour les futurs serveurs) */
+.server-item::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-danger);
+  border-radius: 50%;
+  border: 2px solid var(--bg-tertiary);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+}
+
+.server-item.has-notifications::after {
+  opacity: 1;
+  visibility: visible;
+}

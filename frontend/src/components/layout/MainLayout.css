@@ -1,0 +1,273 @@
+/* Styles pour le layout principal (WeChat-like) */
+
+.main-layout {
+  display: grid;
+  grid-template-areas: 
+    "sidebar content"
+    "user-panel content";
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: 1fr auto;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+/* Container de la liste des serveurs (masqué dans WeChat style) */
+.server-list-container {
+  display: none;
+}
+
+/* Container de la sidebar (liste des chats WeChat-style) */
+.sidebar-container {
+  grid-area: sidebar;
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-faint);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+  min-width: 300px;
+}
+
+/* Container du panel utilisateur */
+.user-panel-container {
+  grid-area: user-panel;
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-faint);
+  border-top: 1px solid var(--border-faint);
+}
+
+/* Zone de contenu principal */
+.main-content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header mobile */
+.mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-faint);
+  height: 60px;
+  min-height: 60px;
+}
+
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-modifier);
+  color: var(--text-normal);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sidebar-toggle:hover {
+  background: var(--bg-modifier-hover);
+}
+
+.mobile-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 1;
+  justify-content: center;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--text-normal);
+  font-size: 16px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-danger);
+  transition: background-color var(--transition-fast);
+}
+
+.connection-dot.connected {
+  background-color: var(--accent-positive);
+}
+
+.mobile-actions {
+  width: 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Overlay mobile */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 15;
+  opacity: 0;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-areas: 
+      "content content"
+      "content content";
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-container.mobile-open {
+    transform: translateX(0);
+  }
+
+  .user-panel-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mobile-open .user-panel-container {
+    transform: translateX(0);
+  }
+
+  .mobile-header {
+    display: flex;
+  }
+
+  .content-area {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-container {
+    left: 0;
+    width: 100vw;
+  }
+
+  .user-panel-container {
+    left: 0;
+    width: 100vw;
+  }
+
+  .mobile-title {
+    margin: 0 var(--spacing-sm);
+  }
+
+  .user-name {
+    font-size: 15px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* États de chargement */
+.main-layout.loading {
+  pointer-events: none;
+}
+
+.main-layout.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+/* Préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-container,
+  .user-panel-container {
+    transition: none;
+  }
+  
+  .mobile-overlay {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Mode haute contraste */
+@media (prefers-contrast: high) {
+  .server-list-container,
+  .sidebar-container,
+  .user-panel-container {
+    border-right-width: 2px;
+  }
+  
+  .user-panel-container {
+    border-top-width: 2px;
+  }
+  
+  .mobile-header {
+    border-bottom-width: 2px;
+  }
+}
+
+/* Focus visible pour l'accessibilité */
+.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* États de survol pour desktop */
+@media (hover: hover) {
+  .sidebar-toggle:hover {
+    transform: scale(1.05);
+  }
+}

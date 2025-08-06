@@ -1,0 +1,121 @@
+/* Styles pour la page des amis */
+
+/* ... styles existants ... */
+
+/* Styles pour les demandes d'amis en attente */
+.pending-requests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.friend-request-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.friend-request-card:hover {
+  background: var(--bg-modifier-hover);
+  border-color: var(--border-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.request-user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--border-faint);
+}
+
+.request-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.request-details h4 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.request-message {
+  margin: 4px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.request-time {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.request-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-left: var(--spacing-md);
+}
+
+.btn-sm {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
+
+/* Animation pour les nouvelles demandes */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.friend-request-card {
+  animation: slideIn var(--transition-normal);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .friend-request-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+  
+  .request-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .request-user-info {
+    width: 100%;
+  }
+}
